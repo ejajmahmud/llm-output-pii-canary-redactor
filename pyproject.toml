@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-output-pii-canary-redactor"
+version = "0.1.0"
+description = "Detects and format-preservingly redacts PII (email, SSN, phone, IPv4, credit cards), API keys, and high-entropy secrets in streaming LLM tool arguments and responses using reversible vault tokens and canary leak checks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+llm-output-pii-canary-redactor = "llm_output_pii_canary_redactor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llm_output_pii_canary_redactor*"]
